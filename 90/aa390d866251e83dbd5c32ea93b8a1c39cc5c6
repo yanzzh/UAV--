@@ -1,0 +1,27 @@
+stage1_routing/ts_gnn_router.py
+  s_4c0b949d3661c5::t_672b11279ef797 265
+  s_4c0b949d3661c5::t_c42cc902459551 262-264
+  s_4c0b949d3661c5::t_079829b9960497 266-268
+stage1_routing/concurrent_simulator.py
+  s_4c0b949d3661c5::t_cfed9deb98e5cb 209-210
+  s_4c0b949d3661c5::t_0997bf62525c6a 176-180
+  s_4c0b949d3661c5::t_00a228bd0975d2 173-175
+  s_4c0b949d3661c5::t_f068f4427fa1cd 181-183,206-208
+  s_4c0b949d3661c5::t_2efd5475f22eaf 211-213
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "90aa390d866251e83dbd5c32ea93b8a1c39cc5c6",
+  "prompts": {},
+  "sessions": {
+    "s_4c0b949d3661c5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "52cfe0cf-fb83-4b64-b162-3f478feb16f2",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "even.zhang3 <even.zhang3@nio.com>"
+    }
+  }
+}
