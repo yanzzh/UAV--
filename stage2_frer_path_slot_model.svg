@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="900" viewBox="0 0 1500 900" overflow="visible">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", SimHei, Arial, sans-serif; font-size: 38px; font-weight: 700; fill: #073763; }
+      .sub { font-family: "Microsoft YaHei", SimHei, Arial, sans-serif; font-size: 22px; fill: #334155; }
+      .label { font-family: "Microsoft YaHei", SimHei, Arial, sans-serif; font-size: 24px; font-weight: 600; fill: #0f172a; }
+      .small { font-family: "Microsoft YaHei", SimHei, Arial, sans-serif; font-size: 20px; fill: #0f172a; }
+      .tiny { font-family: "Microsoft YaHei", SimHei, Arial, sans-serif; font-size: 18px; fill: #334155; }
+      .math { font-family: "Times New Roman", serif; font-size: 24px; fill: #0f172a; font-style: italic; }
+      .box { fill: #ffffff; stroke: #1f4e79; stroke-width: 3; rx: 10; }
+      .slot { fill: #f8fafc; stroke: #111827; stroke-width: 2.5; }
+      .guard { fill: #e5e7eb; stroke: #111827; stroke-width: 2.5; }
+      .main { fill: #f8d7da; stroke: #c00000; stroke-width: 3; }
+      .backup { fill: #fff2cc; stroke: #d97706; stroke-width: 3; }
+      .normal { fill: #dbeafe; stroke: #2563eb; stroke-width: 3; }
+      .line { stroke: #1f4e79; stroke-width: 3; fill: none; }
+      .arrowhead { fill: #1f4e79; stroke: none; }
+      .dash { stroke: #64748b; stroke-width: 2.5; stroke-dasharray: 8 7; fill: none; }
+      .red { fill: #c00000; font-weight: 700; }
+      .blue { fill: #1f4e79; font-weight: 700; }
+      .orange { fill: #d97706; font-weight: 700; }
+    </style>
+    <pattern id="hatch" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#9ca3af" stroke-width="2"/>
+    </pattern>
+  </defs>
+
+  <rect x="0" y="0" width="1500" height="900" fill="#ffffff"/>
+  <text x="90" y="75" class="title">面向时间敏感业务的 FRER 主备路径时隙调度模型</text>
+  <text x="92" y="112" class="sub">主副本与备用副本沿不同路径传输，调度器为各链路分配发送时隙，并在目的节点完成重复副本消除</text>
+  <line x1="80" y1="135" x2="1420" y2="135" stroke="#d9e2f3" stroke-width="4"/>
+
+  <!-- frame row -->
+  <text x="96" y="215" class="label">调度周期</text>
+  <rect x="250" y="175" width="165" height="86" class="slot"/>
+  <rect x="415" y="175" width="28" height="86" class="guard"/>
+  <rect x="443" y="175" width="165" height="86" class="slot"/>
+  <rect x="608" y="175" width="28" height="86" class="guard"/>
+  <rect x="636" y="175" width="165" height="86" class="slot"/>
+  <rect x="801" y="175" width="28" height="86" class="guard"/>
+  <rect x="829" y="175" width="165" height="86" class="slot"/>
+  <rect x="994" y="175" width="28" height="86" class="guard"/>
+  <rect x="1022" y="175" width="165" height="86" class="slot"/>
+  <text x="1225" y="225" class="label">...</text>
+  <rect x="1300" y="175" width="165" height="86" class="slot"/>
+  <text x="302" y="228" class="small">Slot 1</text>
+  <text x="495" y="228" class="small">Slot 2</text>
+  <text x="688" y="228" class="small">Slot 3</text>
+  <text x="881" y="228" class="small">Slot 4</text>
+  <text x="1070" y="228" class="small">Slot 5</text>
+  <text x="1348" y="228" class="small">Slot N</text>
+  <text x="404" y="160" class="tiny">保护间隔</text>
+  <path d="M426 163 L426 175" class="line"/>
+  <polygon points="426,176 419,164 433,164" class="arrowhead"/>
+
+  <!-- scheduling input -->
+  <rect x="88" y="310" width="295" height="210" class="box"/>
+  <text x="135" y="355" class="label">调度输入</text>
+  <text x="125" y="405" class="small">业务优先级</text>
+  <text x="125" y="445" class="small">剩余 deadline</text>
+  <text x="125" y="485" class="small">路径与链路风险</text>
+
+  <!-- main timeline box -->
+  <rect x="455" y="315" width="910" height="138" class="box"/>
+  <text x="485" y="365" class="label">主路径</text>
+  <text x="552" y="365" class="math">P_m</text>
+  <rect x="690" y="338" width="150" height="62" class="main"/>
+  <rect x="870" y="338" width="150" height="62" class="main"/>
+  <rect x="1050" y="338" width="150" height="62" class="main"/>
+  <text x="727" y="377" class="small">s→v1</text>
+  <text x="902" y="377" class="small">v1→v2</text>
+  <text x="1088" y="377" class="small">v2→d</text>
+  <text x="1235" y="377" class="tiny">主副本</text>
+
+  <!-- backup timeline box -->
+  <rect x="455" y="490" width="910" height="138" class="box"/>
+  <text x="485" y="540" class="label">备用路径</text>
+  <text x="585" y="540" class="math">P_b</text>
+  <rect x="690" y="513" width="150" height="62" class="backup"/>
+  <rect x="960" y="513" width="150" height="62" class="backup"/>
+  <rect x="1140" y="513" width="150" height="62" class="backup"/>
+  <text x="727" y="552" class="small">s→u1</text>
+  <text x="992" y="552" class="small">u1→u2</text>
+  <text x="1178" y="552" class="small">u2→d</text>
+  <text x="1235" y="604" class="tiny">备用副本</text>
+
+  <!-- arrows and constraints -->
+  <path d="M383 415 C415 415 425 385 455 385" class="line"/>
+  <polygon points="457,385 443,377 443,393" class="arrowhead"/>
+  <path d="M383 415 C425 415 420 560 455 560" class="line"/>
+  <polygon points="457,560 443,552 443,568" class="arrowhead"/>
+  <path d="M1200 400 C1275 430 1295 480 1295 520" class="dash"/>
+  <path d="M1290 575 C1325 620 1325 675 1275 705" class="line"/>
+  <polygon points="1274,706 1289,696 1291,714" class="arrowhead"/>
+
+  <!-- destination elimination -->
+  <rect x="930" y="690" width="430" height="115" class="box"/>
+  <text x="980" y="735" class="label">FRER 消除</text>
+  <text x="980" y="775" class="small">保留最先到达副本，丢弃重复副本</text>
+
+  <!-- constraint and formula -->
+  <rect x="88" y="665" width="760" height="150" class="box"/>
+  <text x="125" y="710" class="label">调度约束与时延计算</text>
+  <text x="125" y="755" class="small">同一链路在同一时隙内不可被多个业务同时占用</text>
+  <text x="125" y="795" class="math">T = T_route + T_queue + T_slot</text>
+
+  <!-- legend -->
+  <rect x="950" y="98" width="515" height="50" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="8"/>
+  <rect x="975" y="113" width="30" height="20" class="main"/>
+  <text x="1013" y="130" class="tiny">主副本链路时隙</text>
+  <rect x="1215" y="113" width="30" height="20" class="backup"/>
+  <text x="1253" y="130" class="tiny">备用副本链路时隙</text>
+</svg>

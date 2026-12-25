@@ -1,0 +1,24 @@
+{
+  "protocol_version": "paired_initial_snapshot_v1",
+  "simulation_revision": "time_queue_v2",
+  "development_seeds": [42],
+  "proposed_formal_training_seeds": [42, 43, 44],
+  "split_ranges_half_open": {
+    "train": [0, 100000],
+    "validation": [100000, 200000],
+    "test": [200000, 300000]
+  },
+  "primary_metric": "on_time_rate",
+  "selection_rule": ["on_time_rate_desc", "success_rate_desc", "avg_delay_asc", "avg_hops_asc"],
+  "primary_scenario": "strict_random",
+  "diagnostic_scenario": "connected_without_fallback",
+  "baseline_methods": ["random", "geographic", "link_quality"],
+  "comparison_unit": "same_initial_snapshot_and_rng",
+  "limitations": [
+    "Different routes consume different future random draws",
+    "Link packet_loss is observed but is not sampled as actual packet failure",
+    "Single-packet 350ms scenarios have little topology displacement",
+    "Connected diagnostic retries condition the scenario distribution"
+  ],
+  "formal_training_gate": "Freeze simulator and reward after development comparisons; reserve test for final selected methods"
+}

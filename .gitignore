@@ -1,0 +1,23 @@
+# Python caches and local tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Training outputs and TensorBoard event files
+runs/
+experiments/*/logs/
+experiments/*/checkpoints/
+*.pth
+*.pt
+events.out.tfevents.*
+
+# Generated figures and temporary review artifacts
+_review_*
+*.tmp
+*.bak
+

@@ -1,0 +1,414 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VisioDocument xmlns="http://schemas.microsoft.com/visio/2003/core">
+  <DocumentProperties><Title>局部时空子图构建示意图</Title></DocumentProperties>
+  <Fonts><Font ID="0" Name="Microsoft YaHei"/></Fonts>
+  <Pages>
+    <Page ID="0" NameU="Page-1" Name="局部时空子图">
+      <PageSheet>
+        <PageProps><PageWidth>16.0</PageWidth><PageHeight>9.2</PageHeight></PageProps>
+      </PageSheet>
+      <Shapes>
+        
+    <Shape ID="10" NameU="Text10" Type="Shape" LineStyle="0" FillStyle="0" TextStyle="0">
+      <XForm><PinX>8</PinX><PinY>8.65</PinY><Width>12.5</Width><Height>0.45</Height><LocPinX>6.25</LocPinX><LocPinY>0.225</LocPinY></XForm>
+      <Line><LinePattern>0</LinePattern></Line>
+      <Fill><FillPattern>0</FillPattern></Fill>
+      <Text>局部时空子图构建示意图</Text>
+      <Char IX="0"><Font>0</Font><Color>#7A0000</Color><Size>0.32</Size><Style>1</Style></Char>
+      <Para IX="0"><HorzAlign>1</HorzAlign></Para>
+    </Shape>
+    <Shape ID="11" NameU="Text11" Type="Shape" LineStyle="0" FillStyle="0" TextStyle="0">
+      <XForm><PinX>8</PinX><PinY>8.25</PinY><Width>13.5</Width><Height>0.32</Height><LocPinX>6.75</LocPinX><LocPinY>0.16</LocPinY></XForm>
+      <Line><LinePattern>0</LinePattern></Line>
+      <Fill><FillPattern>0</FillPattern></Fill>
+      <Text>当前节点 + 一跳候选邻居 + 二跳前瞻节点 → 节点/边特征与动作掩码 → 输入 TS-GNN</Text>
+      <Char IX="0"><Font>0</Font><Color>#555555</Color><Size>0.16</Size></Char>
+      <Para IX="0"><HorzAlign>1</HorzAlign></Para>
+    </Shape>
+    <Shape ID="12" NameU="Ellipse12" Type="Shape" LineStyle="0" FillStyle="0" TextStyle="0">
+      <XForm><PinX>7.2</PinX><PinY>4.55</PinY><Width>9.8</Width><Height>4.8</Height><LocPinX>4.9</LocPinX><LocPinY>2.4</LocPinY></XForm>
+      <Line><LineColor>#F0B94D</LineColor><LineWeight>0.02</LineWeight></Line>
+      <Fill><FillForegnd>#FFF0C8</FillForegnd><FillPattern>1</FillPattern></Fill>
+      <Text></Text>
+      <Geom IX="0">
+        <Ellipse IX="1"><X>0.5</X><Y>0.5</Y><A>0</A><B>0.5</B><C>0.5</C><D>0</D></Ellipse>
+      </Geom>
+      <Char IX="0"><Font>0</Font><Color>#FFFFFF</Color><Size>0.14</Size></Char>
+      <Para IX="0"><HorzAlign>1</HorzAlign></Para>
+    </Shape>
+    <Shape ID="13" NameU="Ellipse13" Type="Shape" LineStyle="0" FillStyle="0" TextStyle="0">
+      <XForm><PinX>7.2</PinX><PinY>4.55</PinY><Width>6.8</Width><Height>3.4</Height><LocPinX>3.4</LocPinX><LocPinY>1.7</LocPinY></XForm>
+      <Line><LineColor>#C00000</LineColor><LineWeight>0.025</LineWeight></Line>
+      <Fill><FillForegnd>#FFF0C8</FillForegnd><FillPattern>1</FillPattern></Fill>
+      <Text></Text>
+      <Geom IX="0">
+        <Ellipse IX="1"><X>0.5</X><Y>0.5</Y><A>0</A><B>0.5</B><C>0.5</C><D>0</D></Ellipse>
+      </Geom>
+      <Char IX="0"><Font>0</Font><Color>#FFFFFF</Color><Size>0.14</Size></Char>
+      <Para IX="0"><HorzAlign>1</HorzAlign></Para>
+    </Shape>
+    <Shape ID="14" NameU="Ellipse14" Type="Shape" LineStyle="0" FillStyle="0" TextStyle="0">
+      <XForm><PinX>7.2</PinX><PinY>4.55</PinY><Width>8.8</Width><Height>4.2</Height><LocPinX>4.4</LocPinX><LocPinY>2.1</LocPinY></XForm>
+      <Line><LineColor>#2F5597</LineColor><LineWeight>0.018</LineWeight></Line>
+      <Fill><FillForegnd>#FFF0C8</FillForegnd><FillPattern>1</FillPattern></Fill>
+      <Text></Text>
+      <Geom IX="0">
+        <Ellipse IX="1"><X>0.5</X><Y>0.5</Y><A>0</A><B>0.5</B><C>0.5</C><D>0</D></Ellipse>
+      </Geom>
+      <Char IX="0"><Font>0</Font><Color>#FFFFFF</Color><Size>0.14</Size></Char>
+      <Para IX="0"><HorzAlign>1</HorzAlign></Para>
+    </Shape>
+    <Shape ID="15" NameU="Ellipse15" Type="Shape" LineStyle="0" FillStyle="0" TextStyle="0">
+      <XForm><PinX>7.2</PinX><PinY>4.55</PinY><Width>0.42</Width><Height>0.42</Height><LocPinX>0.21</LocPinX><LocPinY>0.21</LocPinY></XForm>
+      <Line><LineColor>#FFFFFF</LineColor><LineWeight>0.02</LineWeight></Line>
+      <Fill><FillForegnd>#C00000</FillForegnd><FillPattern>1</FillPattern></Fill>
+      <Text>vc</Text>
+      <Geom IX="0">
+        <Ellipse IX="1"><X>0.5</X><Y>0.5</Y><A>0</A><B>0.5</B><C>0.5</C><D>0</D></Ellipse>
+      </Geom>
+      <Char IX="0"><Font>0</Font><Color>#FFFFFF</Color><Size>0.14</Size></Char>
+      <Para IX="0"><HorzAlign>1</HorzAlign></Para>
+    </Shape>
+    <Shape ID="16" NameU="Ellipse16" Type="Shape" LineStyle="0" FillStyle="0" TextStyle="0">
+      <XForm><PinX>4.7</PinX><PinY>5.7</PinY><Width>0.34</Width><Height>0.34</Height><LocPinX>0.17</LocPinX><LocPinY>0.17</LocPinY></XForm>
+      <Line><LineColor>#FFFFFF</LineColor><LineWeight>0.02</LineWeight></Line>
+      <Fill><FillForegnd>#D92F2F</FillForegnd><FillPattern>1</FillPattern></Fill>
+      <Text>1</Text>
+      <Geom IX="0">
+        <Ellipse IX="1"><X>0.5</X><Y>0.5</Y><A>0</A><B>0.5</B><C>0.5</C><D>0</D></Ellipse>
+      </Geom>
+      <Char IX="0"><Font>0</Font><Color>#FFFFFF</Color><Size>0.14</Size></Char>
+      <Para IX="0"><HorzAlign>1</HorzAlign></Para>
+    </Shape>
+    <Shape ID="17" NameU="Ellipse17" Type="Shape" LineStyle="0" FillStyle="0" TextStyle="0">
+      <XForm><PinX>5.6</PinX><PinY>3.25</PinY><Width>0.34</Width><Height>0.34</Height><LocPinX>0.17</LocPinX><LocPinY>0.17</LocPinY></XForm>
+      <Line><LineColor>#FFFFFF</LineColor><LineWeight>0.02</LineWeight></Line>
+      <Fill><FillForegnd>#D92F2F</FillForegnd><FillPattern>1</FillPattern></Fill>
+      <Text>2</Text>
+      <Geom IX="0">
+        <Ellipse IX="1"><X>0.5</X><Y>0.5</Y><A>0</A><B>0.5</B><C>0.5</C><D>0</D></Ellipse>
+      </Geom>
+      <Char IX="0"><Font>0</Font><Color>#FFFFFF</Color><Size>0.14</Size></Char>
+      <Para IX="0"><HorzAlign>1</HorzAlign></Para>
+    </Shape>
+    <Shape ID="18" NameU="Ellipse18" Type="Shape" LineStyle="0" FillStyle="0" TextStyle="0">
+      <XForm><PinX>9.2</PinX><PinY>5.65</PinY><Width>0.34</Width><Height>0.34</Height><LocPinX>0.17</LocPinX><LocPinY>0.17</LocPinY></XForm>
+      <Line><LineColor>#FFFFFF</LineColor><LineWeight>0.02</LineWeight></Line>
+      <Fill><FillForegnd>#D92F2F</FillForegnd><FillPattern>1</FillPattern></Fill>
+      <Text>3</Text>
+      <Geom IX="0">
+        <Ellipse IX="1"><X>0.5</X><Y>0.5</Y><A>0</A><B>0.5</B><C>0.5</C><D>0</D></Ellipse>
+      </Geom>
+      <Char IX="0"><Font>0</Font><Color>#FFFFFF</Color><Size>0.14</Size></Char>
+      <Para IX="0"><HorzAlign>1</HorzAlign></Para>
+    </Shape>
+    <Shape ID="19" NameU="Ellipse19" Type="Shape" LineStyle="0" FillStyle="0" TextStyle="0">
+      <XForm><PinX>10.2</PinX><PinY>3.55</PinY><Width>0.34</Width><Height>0.34</Height><LocPinX>0.17</LocPinX><LocPinY>0.17</LocPinY></XForm>
+      <Line><LineColor>#FFFFFF</LineColor><LineWeight>0.02</LineWeight></Line>
+      <Fill><FillForegnd>#D92F2F</FillForegnd><FillPattern>1</FillPattern></Fill>
+      <Text>4</Text>
+      <Geom IX="0">
+        <Ellipse IX="1"><X>0.5</X><Y>0.5</Y><A>0</A><B>0.5</B><C>0.5</C><D>0</D></Ellipse>
+      </Geom>
+      <Char IX="0"><Font>0</Font><Color>#FFFFFF</Color><Size>0.14</Size></Char>
+      <Para IX="0"><HorzAlign>1</HorzAlign></Para>
+    </Shape>
+    <Shape ID="20" NameU="Ellipse20" Type="Shape" LineStyle="0" FillStyle="0" TextStyle="0">
+      <XForm><PinX>3.45</PinX><PinY>4.15</PinY><Width>0.34</Width><Height>0.34</Height><LocPinX>0.17</LocPinX><LocPinY>0.17</LocPinY></XForm>
+      <Line><LineColor>#FFFFFF</LineColor><LineWeight>0.02</LineWeight></Line>
+      <Fill><FillForegnd>#2F5597</FillForegnd><FillPattern>1</FillPattern></Fill>
+      <Text>a</Text>
+      <Geom IX="0">
+        <Ellipse IX="1"><X>0.5</X><Y>0.5</Y><A>0</A><B>0.5</B><C>0.5</C><D>0</D></Ellipse>
+      </Geom>
+      <Char IX="0"><Font>0</Font><Color>#FFFFFF</Color><Size>0.14</Size></Char>
+      <Para IX="0"><HorzAlign>1</HorzAlign></Para>
+    </Shape>
+    <Shape ID="21" NameU="Ellipse21" Type="Shape" LineStyle="0" FillStyle="0" TextStyle="0">
+      <XForm><PinX>6.4</PinX><PinY>6.85</PinY><Width>0.34</Width><Height>0.34</Height><LocPinX>0.17</LocPinX><LocPinY>0.17</LocPinY></XForm>
+      <Line><LineColor>#FFFFFF</LineColor><LineWeight>0.02</LineWeight></Line>
+      <Fill><FillForegnd>#2F5597</FillForegnd><FillPattern>1</FillPattern></Fill>
+      <Text>b</Text>
+      <Geom IX="0">
+        <Ellipse IX="1"><X>0.5</X><Y>0.5</Y><A>0</A><B>0.5</B><C>0.5</C><D>0</D></Ellipse>
+      </Geom>
+      <Char IX="0"><Font>0</Font><Color>#FFFFFF</Color><Size>0.14</Size></Char>
+      <Para IX="0"><HorzAlign>1</HorzAlign></Para>
+    </Shape>
+    <Shape ID="22" NameU="Ellipse22" Type="Shape" LineStyle="0" FillStyle="0" TextStyle="0">
+      <XForm><PinX>11.0</PinX><PinY>5.9</PinY><Width>0.34</Width><Height>0.34</Height><LocPinX>0.17</LocPinX><LocPinY>0.17</LocPinY></XForm>
+      <Line><LineColor>#FFFFFF</LineColor><LineWeight>0.02</LineWeight></Line>
+      <Fill><FillForegnd>#2F5597</FillForegnd><FillPattern>1</FillPattern></Fill>
+      <Text>c</Text>
+      <Geom IX="0">
+        <Ellipse IX="1"><X>0.5</X><Y>0.5</Y><A>0</A><B>0.5</B><C>0.5</C><D>0</D></Ellipse>
+      </Geom>
+      <Char IX="0"><Font>0</Font><Color>#FFFFFF</Color><Size>0.14</Size></Char>
+      <Para IX="0"><HorzAlign>1</HorzAlign></Para>
+    </Shape>
+    <Shape ID="23" NameU="Ellipse23" Type="Shape" LineStyle="0" FillStyle="0" TextStyle="0">
+      <XForm><PinX>11.95</PinX><PinY>4.0</PinY><Width>0.34</Width><Height>0.34</Height><LocPinX>0.17</LocPinX><LocPinY>0.17</LocPinY></XForm>
+      <Line><LineColor>#FFFFFF</LineColor><LineWeight>0.02</LineWeight></Line>
+      <Fill><FillForegnd>#2F5597</FillForegnd><FillPattern>1</FillPattern></Fill>
+      <Text>d</Text>
+      <Geom IX="0">
+        <Ellipse IX="1"><X>0.5</X><Y>0.5</Y><A>0</A><B>0.5</B><C>0.5</C><D>0</D></Ellipse>
+      </Geom>
+      <Char IX="0"><Font>0</Font><Color>#FFFFFF</Color><Size>0.14</Size></Char>
+      <Para IX="0"><HorzAlign>1</HorzAlign></Para>
+    </Shape>
+    <Shape ID="24" NameU="Line24" Type="Shape" LineStyle="0" FillStyle="0" TextStyle="0">
+      <XForm><PinX>5.95</PinX><PinY>5.125</PinY><Width>2.5</Width><Height>1.1500000000000004</Height><LocPinX>1.25</LocPinX><LocPinY>0.5750000000000002</LocPinY></XForm>
+      <Line><LineColor>#C00000</LineColor><LineWeight>0.025</LineWeight></Line>
+      <Text></Text>
+      <Geom IX="0">
+        <MoveTo IX="1"><X>1</X><Y>0</Y></MoveTo>
+        <LineTo IX="2"><X>0</X><Y>1</Y></LineTo>
+      </Geom>
+    </Shape>
+    <Shape ID="25" NameU="Line25" Type="Shape" LineStyle="0" FillStyle="0" TextStyle="0">
+      <XForm><PinX>6.4</PinX><PinY>3.9</PinY><Width>1.6000000000000005</Width><Height>1.2999999999999998</Height><LocPinX>0.8000000000000003</LocPinX><LocPinY>0.6499999999999999</LocPinY></XForm>
+      <Line><LineColor>#C00000</LineColor><LineWeight>0.025</LineWeight></Line>
+      <Text></Text>
+      <Geom IX="0">
+        <MoveTo IX="1"><X>1</X><Y>1</Y></MoveTo>
+        <LineTo IX="2"><X>0</X><Y>0</Y></LineTo>
+      </Geom>
+    </Shape>
+    <Shape ID="26" NameU="Line26" Type="Shape" LineStyle="0" FillStyle="0" TextStyle="0">
+      <XForm><PinX>8.2</PinX><PinY>5.1</PinY><Width>1.9999999999999991</Width><Height>1.1000000000000005</Height><LocPinX>0.9999999999999996</LocPinX><LocPinY>0.5500000000000003</LocPinY></XForm>
+      <Line><LineColor>#C00000</LineColor><LineWeight>0.025</LineWeight></Line>
+      <Text></Text>
+      <Geom IX="0">
+        <MoveTo IX="1"><X>0</X><Y>0</Y></MoveTo>
+        <LineTo IX="2"><X>1</X><Y>1</Y></LineTo>
+      </Geom>
+    </Shape>
+    <Shape ID="27" NameU="Line27" Type="Shape" LineStyle="0" FillStyle="0" TextStyle="0">
+      <XForm><PinX>8.7</PinX><PinY>4.05</PinY><Width>2.999999999999999</Width><Height>1.0</Height><LocPinX>1.4999999999999996</LocPinX><LocPinY>0.5</LocPinY></XForm>
+      <Line><LineColor>#C00000</LineColor><LineWeight>0.025</LineWeight></Line>
+      <Text></Text>
+      <Geom IX="0">
+        <MoveTo IX="1"><X>0</X><Y>1</Y></MoveTo>
+        <LineTo IX="2"><X>1</X><Y>0</Y></LineTo>
+      </Geom>
+    </Shape>
+    <Shape ID="28" NameU="Line28" Type="Shape" LineStyle="0" FillStyle="0" TextStyle="0">
+      <XForm><PinX>4.075</PinX><PinY>4.925000000000001</PinY><Width>1.25</Width><Height>1.5499999999999998</Height><LocPinX>0.625</LocPinX><LocPinY>0.7749999999999999</LocPinY></XForm>
+      <Line><LineColor>#2F5597</LineColor><LineWeight>0.018</LineWeight><LinePattern>2</LinePattern></Line>
+      <Text></Text>
+      <Geom IX="0">
+        <MoveTo IX="1"><X>1</X><Y>1</Y></MoveTo>
+        <LineTo IX="2"><X>0</X><Y>0</Y></LineTo>
+      </Geom>
+    </Shape>
+    <Shape ID="29" NameU="Line29" Type="Shape" LineStyle="0" FillStyle="0" TextStyle="0">
+      <XForm><PinX>5.550000000000001</PinX><PinY>6.275</PinY><Width>1.7000000000000002</Width><Height>1.1499999999999995</Height><LocPinX>0.8500000000000001</LocPinX><LocPinY>0.5749999999999997</LocPinY></XForm>
+      <Line><LineColor>#2F5597</LineColor><LineWeight>0.018</LineWeight><LinePattern>2</LinePattern></Line>
+      <Text></Text>
+      <Geom IX="0">
+        <MoveTo IX="1"><X>0</X><Y>0</Y></MoveTo>
+        <LineTo IX="2"><X>1</X><Y>1</Y></LineTo>
+      </Geom>
+    </Shape>
+    <Shape ID="30" NameU="Line30" Type="Shape" LineStyle="0" FillStyle="0" TextStyle="0">
+      <XForm><PinX>10.1</PinX><PinY>5.775</PinY><Width>1.8000000000000007</Width><Height>0.25</Height><LocPinX>0.9000000000000004</LocPinX><LocPinY>0.125</LocPinY></XForm>
+      <Line><LineColor>#2F5597</LineColor><LineWeight>0.018</LineWeight><LinePattern>2</LinePattern></Line>
+      <Text></Text>
+      <Geom IX="0">
+        <MoveTo IX="1"><X>0</X><Y>0</Y></MoveTo>
+        <LineTo IX="2"><X>1</X><Y>1</Y></LineTo>
+      </Geom>
+    </Shape>
+    <Shape ID="31" NameU="Line31" Type="Shape" LineStyle="0" FillStyle="0" TextStyle="0">
+      <XForm><PinX>11.075</PinX><PinY>3.775</PinY><Width>1.75</Width><Height>0.4500000000000002</Height><LocPinX>0.875</LocPinX><LocPinY>0.2250000000000001</LocPinY></XForm>
+      <Line><LineColor>#2F5597</LineColor><LineWeight>0.018</LineWeight><LinePattern>2</LinePattern></Line>
+      <Text></Text>
+      <Geom IX="0">
+        <MoveTo IX="1"><X>0</X><Y>0</Y></MoveTo>
+        <LineTo IX="2"><X>1</X><Y>1</Y></LineTo>
+      </Geom>
+    </Shape>
+    <Shape ID="32" NameU="Line32" Type="Shape" LineStyle="0" FillStyle="0" TextStyle="0">
+      <XForm><PinX>3.4000000000000004</PinX><PinY>6.475</PinY><Width>2.6</Width><Height>1.5499999999999998</Height><LocPinX>1.3</LocPinX><LocPinY>0.7749999999999999</LocPinY></XForm>
+      <Line><LineColor>#6A45B8</LineColor><LineWeight>0.018</LineWeight></Line>
+      <Text></Text>
+      <Geom IX="0">
+        <MoveTo IX="1"><X>0</X><Y>1</Y></MoveTo>
+        <LineTo IX="2"><X>1</X><Y>0</Y></LineTo>
+      </Geom>
+    </Shape>
+    <Shape ID="33" NameU="Line33" Type="Shape" LineStyle="0" FillStyle="0" TextStyle="0">
+      <XForm><PinX>3.8499999999999996</PinX><PinY>5.25</PinY><Width>3.4999999999999996</Width><Height>4.0</Height><LocPinX>1.7499999999999998</LocPinX><LocPinY>2.0</LocPinY></XForm>
+      <Line><LineColor>#6A45B8</LineColor><LineWeight>0.018</LineWeight></Line>
+      <Text></Text>
+      <Geom IX="0">
+        <MoveTo IX="1"><X>0</X><Y>1</Y></MoveTo>
+        <LineTo IX="2"><X>1</X><Y>0</Y></LineTo>
+      </Geom>
+    </Shape>
+    <Shape ID="34" NameU="Line34" Type="Shape" LineStyle="0" FillStyle="0" TextStyle="0">
+      <XForm><PinX>5.6499999999999995</PinX><PinY>6.45</PinY><Width>7.1</Width><Height>1.5999999999999996</Height><LocPinX>3.55</LocPinX><LocPinY>0.7999999999999998</LocPinY></XForm>
+      <Line><LineColor>#6A45B8</LineColor><LineWeight>0.018</LineWeight></Line>
+      <Text></Text>
+      <Geom IX="0">
+        <MoveTo IX="1"><X>0</X><Y>1</Y></MoveTo>
+        <LineTo IX="2"><X>1</X><Y>0</Y></LineTo>
+      </Geom>
+    </Shape>
+    <Shape ID="35" NameU="Line35" Type="Shape" LineStyle="0" FillStyle="0" TextStyle="0">
+      <XForm><PinX>6.1499999999999995</PinX><PinY>5.4</PinY><Width>8.1</Width><Height>3.7</Height><LocPinX>4.05</LocPinX><LocPinY>1.85</LocPinY></XForm>
+      <Line><LineColor>#6A45B8</LineColor><LineWeight>0.018</LineWeight></Line>
+      <Text></Text>
+      <Geom IX="0">
+        <MoveTo IX="1"><X>0</X><Y>1</Y></MoveTo>
+        <LineTo IX="2"><X>1</X><Y>0</Y></LineTo>
+      </Geom>
+    </Shape>
+    <Shape ID="36" NameU="Rect36" Type="Shape" LineStyle="0" FillStyle="0" TextStyle="0">
+      <XForm><PinX>13.75</PinX><PinY>5.4</PinY><Width>3.0</Width><Height>3.15</Height><LocPinX>1.5</LocPinX><LocPinY>1.575</LocPinY></XForm>
+      <Line><LineColor>#C00000</LineColor><LineWeight>0.02</LineWeight></Line>
+      <Fill><FillForegnd>#FFFFFF</FillForegnd><FillPattern>1</FillPattern></Fill>
+      <Text></Text>
+      <Geom IX="0">
+        <MoveTo IX="1"><X>0</X><Y>0</Y></MoveTo>
+        <LineTo IX="2"><X>1</X><Y>0</Y></LineTo>
+        <LineTo IX="3"><X>1</X><Y>1</Y></LineTo>
+        <LineTo IX="4"><X>0</X><Y>1</Y></LineTo>
+        <LineTo IX="5"><X>0</X><Y>0</Y></LineTo>
+      </Geom>
+      <Char IX="0"><Font>0</Font><Color>#111111</Color><Size>0.16</Size></Char>
+      <Para IX="0"><HorzAlign>1</HorzAlign></Para>
+    </Shape>
+    <Shape ID="37" NameU="Rect37" Type="Shape" LineStyle="0" FillStyle="0" TextStyle="0">
+      <XForm><PinX>13.75</PinX><PinY>6.78</PinY><Width>2.5</Width><Height>0.45</Height><LocPinX>1.25</LocPinX><LocPinY>0.225</LocPinY></XForm>
+      <Line><LineColor>#C00000</LineColor><LineWeight>0.02</LineWeight></Line>
+      <Fill><FillForegnd>#C00000</FillForegnd><FillPattern>1</FillPattern></Fill>
+      <Text>子图特征输出</Text>
+      <Geom IX="0">
+        <MoveTo IX="1"><X>0</X><Y>0</Y></MoveTo>
+        <LineTo IX="2"><X>1</X><Y>0</Y></LineTo>
+        <LineTo IX="3"><X>1</X><Y>1</Y></LineTo>
+        <LineTo IX="4"><X>0</X><Y>1</Y></LineTo>
+        <LineTo IX="5"><X>0</X><Y>0</Y></LineTo>
+      </Geom>
+      <Char IX="0"><Font>0</Font><Color>#111111</Color><Size>0.16</Size></Char>
+      <Para IX="0"><HorzAlign>1</HorzAlign></Para>
+    </Shape>
+    <Shape ID="38" NameU="Rect38" Type="Shape" LineStyle="0" FillStyle="0" TextStyle="0">
+      <XForm><PinX>13.75</PinX><PinY>6.15</PinY><Width>2.55</Width><Height>0.58</Height><LocPinX>1.275</LocPinX><LocPinY>0.29</LocPinY></XForm>
+      <Line><LineColor>#E5A2A2</LineColor><LineWeight>0.018</LineWeight></Line>
+      <Fill><FillForegnd>#FFF5F5</FillForegnd><FillPattern>1</FillPattern></Fill>
+      <Text>节点特征 Xv
+位置/速度/队列/deadline</Text>
+      <Geom IX="0">
+        <MoveTo IX="1"><X>0</X><Y>0</Y></MoveTo>
+        <LineTo IX="2"><X>1</X><Y>0</Y></LineTo>
+        <LineTo IX="3"><X>1</X><Y>1</Y></LineTo>
+        <LineTo IX="4"><X>0</X><Y>1</Y></LineTo>
+        <LineTo IX="5"><X>0</X><Y>0</Y></LineTo>
+      </Geom>
+      <Char IX="0"><Font>0</Font><Color>#111111</Color><Size>0.16</Size></Char>
+      <Para IX="0"><HorzAlign>1</HorzAlign></Para>
+    </Shape>
+    <Shape ID="39" NameU="Rect39" Type="Shape" LineStyle="0" FillStyle="0" TextStyle="0">
+      <XForm><PinX>13.75</PinX><PinY>5.35</PinY><Width>2.55</Width><Height>0.58</Height><LocPinX>1.275</LocPinX><LocPinY>0.29</LocPinY></XForm>
+      <Line><LineColor>#E5A2A2</LineColor><LineWeight>0.018</LineWeight></Line>
+      <Fill><FillForegnd>#FFF5F5</FillForegnd><FillPattern>1</FillPattern></Fill>
+      <Text>边特征 Xe
+时延/可靠性/带宽/稳定性</Text>
+      <Geom IX="0">
+        <MoveTo IX="1"><X>0</X><Y>0</Y></MoveTo>
+        <LineTo IX="2"><X>1</X><Y>0</Y></LineTo>
+        <LineTo IX="3"><X>1</X><Y>1</Y></LineTo>
+        <LineTo IX="4"><X>0</X><Y>1</Y></LineTo>
+        <LineTo IX="5"><X>0</X><Y>0</Y></LineTo>
+      </Geom>
+      <Char IX="0"><Font>0</Font><Color>#111111</Color><Size>0.16</Size></Char>
+      <Para IX="0"><HorzAlign>1</HorzAlign></Para>
+    </Shape>
+    <Shape ID="40" NameU="Rect40" Type="Shape" LineStyle="0" FillStyle="0" TextStyle="0">
+      <XForm><PinX>13.75</PinX><PinY>4.55</PinY><Width>2.55</Width><Height>0.58</Height><LocPinX>1.275</LocPinX><LocPinY>0.29</LocPinY></XForm>
+      <Line><LineColor>#E5A2A2</LineColor><LineWeight>0.018</LineWeight></Line>
+      <Fill><FillForegnd>#FFF5F5</FillForegnd><FillPattern>1</FillPattern></Fill>
+      <Text>动作掩码 M
+屏蔽无效邻居与填充动作</Text>
+      <Geom IX="0">
+        <MoveTo IX="1"><X>0</X><Y>0</Y></MoveTo>
+        <LineTo IX="2"><X>1</X><Y>0</Y></LineTo>
+        <LineTo IX="3"><X>1</X><Y>1</Y></LineTo>
+        <LineTo IX="4"><X>0</X><Y>1</Y></LineTo>
+        <LineTo IX="5"><X>0</X><Y>0</Y></LineTo>
+      </Geom>
+      <Char IX="0"><Font>0</Font><Color>#111111</Color><Size>0.16</Size></Char>
+      <Para IX="0"><HorzAlign>1</HorzAlign></Para>
+    </Shape>
+    <Shape ID="41" NameU="Rect41" Type="Shape" LineStyle="0" FillStyle="0" TextStyle="0">
+      <XForm><PinX>13.75</PinX><PinY>2.7</PinY><Width>3.0</Width><Height>0.9</Height><LocPinX>1.5</LocPinX><LocPinY>0.45</LocPinY></XForm>
+      <Line><LineColor>#C00000</LineColor><LineWeight>0.018</LineWeight></Line>
+      <Fill><FillForegnd>#FFFFFF</FillForegnd><FillPattern>1</FillPattern></Fill>
+      <Text>输入 TS-GNN
+Glocal=(Vlocal, Elocal)</Text>
+      <Geom IX="0">
+        <MoveTo IX="1"><X>0</X><Y>0</Y></MoveTo>
+        <LineTo IX="2"><X>1</X><Y>0</Y></LineTo>
+        <LineTo IX="3"><X>1</X><Y>1</Y></LineTo>
+        <LineTo IX="4"><X>0</X><Y>1</Y></LineTo>
+        <LineTo IX="5"><X>0</X><Y>0</Y></LineTo>
+      </Geom>
+      <Char IX="0"><Font>0</Font><Color>#111111</Color><Size>0.16</Size></Char>
+      <Para IX="0"><HorzAlign>1</HorzAlign></Para>
+    </Shape>
+    <Shape ID="42" NameU="Line42" Type="Shape" LineStyle="0" FillStyle="0" TextStyle="0">
+      <XForm><PinX>12.075</PinX><PinY>4.925</PinY><Width>0.34999999999999964</Width><Height>0.8499999999999996</Height><LocPinX>0.17499999999999982</LocPinX><LocPinY>0.4249999999999998</LocPinY></XForm>
+      <Line><LineColor>#C00000</LineColor><LineWeight>0.025</LineWeight></Line>
+      <Text></Text>
+      <Geom IX="0">
+        <MoveTo IX="1"><X>0</X><Y>0</Y></MoveTo>
+        <LineTo IX="2"><X>1</X><Y>1</Y></LineTo>
+      </Geom>
+    </Shape>
+    <Shape ID="43" NameU="Line43" Type="Shape" LineStyle="0" FillStyle="0" TextStyle="0">
+      <XForm><PinX>13.75</PinX><PinY>3.55</PinY><Width>0.01</Width><Height>0.8000000000000003</Height><LocPinX>0.005</LocPinX><LocPinY>0.40000000000000013</LocPinY></XForm>
+      <Line><LineColor>#C00000</LineColor><LineWeight>0.025</LineWeight></Line>
+      <Text></Text>
+      <Geom IX="0">
+        <MoveTo IX="1"><X>0</X><Y>1</Y></MoveTo>
+        <LineTo IX="2"><X>1</X><Y>0</Y></LineTo>
+      </Geom>
+    </Shape>
+    <Shape ID="44" NameU="Rect44" Type="Shape" LineStyle="0" FillStyle="0" TextStyle="0">
+      <XForm><PinX>1.1</PinX><PinY>0.55</PinY><Width>5.9</Width><Height>0.55</Height><LocPinX>2.95</LocPinX><LocPinY>0.275</LocPinY></XForm>
+      <Line><LineColor>#E5A2A2</LineColor><LineWeight>0.018</LineWeight></Line>
+      <Fill><FillForegnd>#FFF5F5</FillForegnd><FillPattern>1</FillPattern></Fill>
+      <Text>红色节点：一跳候选动作    蓝色节点：二跳前瞻节点    红色虚线：一跳范围</Text>
+      <Geom IX="0">
+        <MoveTo IX="1"><X>0</X><Y>0</Y></MoveTo>
+        <LineTo IX="2"><X>1</X><Y>0</Y></LineTo>
+        <LineTo IX="3"><X>1</X><Y>1</Y></LineTo>
+        <LineTo IX="4"><X>0</X><Y>1</Y></LineTo>
+        <LineTo IX="5"><X>0</X><Y>0</Y></LineTo>
+      </Geom>
+      <Char IX="0"><Font>0</Font><Color>#111111</Color><Size>0.16</Size></Char>
+      <Para IX="0"><HorzAlign>1</HorzAlign></Para>
+    </Shape>
+    <Shape ID="45" NameU="Text45" Type="Shape" LineStyle="0" FillStyle="0" TextStyle="0">
+      <XForm><PinX>4.0</PinX><PinY>7.2</PinY><Width>2.2</Width><Height>0.25</Height><LocPinX>1.1</LocPinX><LocPinY>0.125</LocPinY></XForm>
+      <Line><LinePattern>0</LinePattern></Line>
+      <Fill><FillPattern>0</FillPattern></Fill>
+      <Text>局部观测范围</Text>
+      <Char IX="0"><Font>0</Font><Color>#C00000</Color><Size>0.16</Size><Style>1</Style></Char>
+      <Para IX="0"><HorzAlign>1</HorzAlign></Para>
+    </Shape>
+    <Shape ID="46" NameU="Text46" Type="Shape" LineStyle="0" FillStyle="0" TextStyle="0">
+      <XForm><PinX>7.1</PinX><PinY>3.95</PinY><Width>1.2</Width><Height>0.25</Height><LocPinX>0.6</LocPinX><LocPinY>0.125</LocPinY></XForm>
+      <Line><LinePattern>0</LinePattern></Line>
+      <Fill><FillPattern>0</FillPattern></Fill>
+      <Text>当前节点</Text>
+      <Char IX="0"><Font>0</Font><Color>#7A0000</Color><Size>0.14</Size><Style>1</Style></Char>
+      <Para IX="0"><HorzAlign>1</HorzAlign></Para>
+    </Shape>
+      </Shapes>
+    </Page>
+  </Pages>
+</VisioDocument>

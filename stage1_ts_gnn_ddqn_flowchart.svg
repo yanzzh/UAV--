@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#1f4e79"/>
+    </marker>
+    <marker id="arrowGray" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#6b7280"/>
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000000" flood-opacity="0.16"/>
+    </filter>
+    <style>
+      .title { font-family: "Microsoft YaHei", "SimHei", Arial, sans-serif; font-size: 40px; font-weight: 700; fill: #0b3768; }
+      .subtitle { font-family: "Microsoft YaHei", "SimHei", Arial, sans-serif; font-size: 22px; fill: #546179; }
+      .box-title { font-family: "Microsoft YaHei", "SimHei", Arial, sans-serif; font-size: 25px; font-weight: 700; fill: #0b3768; }
+      .box-text { font-family: "Microsoft YaHei", "SimHei", Arial, sans-serif; font-size: 19px; fill: #263238; }
+      .small-text { font-family: "Microsoft YaHei", "SimHei", Arial, sans-serif; font-size: 17px; fill: #475569; }
+      .tag-text { font-family: "Microsoft YaHei", "SimHei", Arial, sans-serif; font-size: 18px; font-weight: 700; fill: #ffffff; }
+      .box { fill: #ffffff; stroke: #86a9d5; stroke-width: 2.5; rx: 18; filter: url(#shadow); }
+      .box2 { fill: #f4f8fc; stroke: #9ab7d8; stroke-width: 2.2; rx: 16; }
+      .core { fill: #eaf2fb; stroke: #1f4e79; stroke-width: 3; rx: 18; filter: url(#shadow); }
+      .tag { fill: #1f4e79; rx: 14; }
+      .arrow { stroke: #1f4e79; stroke-width: 4; fill: none; marker-end: url(#arrow); }
+      .arrow2 { stroke: #6b7280; stroke-width: 3; stroke-dasharray: 10 8; fill: none; marker-end: url(#arrowGray); }
+      .divider { stroke: #d9e5f2; stroke-width: 3; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1600" height="900" fill="#ffffff"/>
+  <rect x="0" y="0" width="1600" height="104" fill="#f3f7fb"/>
+  <text x="70" y="65" class="title">基于 TS-GNN/DDQN 的时间敏感路径选择算法总体流程</text>
+  <text x="72" y="96" class="subtitle">动态拓扑感知  |  局部时空子图  |  两跳前瞻  |  边感知图神经网络  |  Double DQN 路由决策</text>
+  <line x1="70" y1="122" x2="1530" y2="122" class="divider"/>
+
+  <!-- Input layer -->
+  <rect x="70" y="180" width="250" height="120" class="box"/>
+  <rect x="95" y="158" width="200" height="42" class="tag"/>
+  <text x="195" y="186" text-anchor="middle" class="tag-text">动态网络输入</text>
+  <text x="95" y="230" class="box-text">节点位置 / 速度</text>
+  <text x="95" y="262" class="box-text">链路质量 / 队列状态</text>
+  <text x="95" y="294" class="box-text">业务 deadline 约束</text>
+
+  <rect x="70" y="505" width="250" height="120" class="box2"/>
+  <text x="195" y="550" text-anchor="middle" class="box-title">MDP 建模</text>
+  <text x="95" y="585" class="box-text">状态观测</text>
+  <text x="190" y="585" class="box-text">动作选择</text>
+  <text x="95" y="615" class="box-text">奖励反馈与状态转移</text>
+
+  <!-- Main pipeline -->
+  <rect x="400" y="180" width="280" height="120" class="box"/>
+  <text x="540" y="222" text-anchor="middle" class="box-title">状态 / 动作设计</text>
+  <text x="425" y="255" class="box-text">局部拓扑 + 节点特征</text>
+  <text x="425" y="286" class="box-text">一跳邻居动作空间 K=8</text>
+
+  <rect x="760" y="180" width="280" height="120" class="box"/>
+  <text x="900" y="222" text-anchor="middle" class="box-title">局部时空子图</text>
+  <text x="785" y="255" class="box-text">当前节点 + 一跳邻居</text>
+  <text x="785" y="286" class="box-text">二跳候选节点 + 动作掩码</text>
+
+  <rect x="1120" y="180" width="280" height="120" class="box"/>
+  <text x="1260" y="222" text-anchor="middle" class="box-title">两跳前瞻机制</text>
+  <text x="1145" y="255" class="box-text">评估后续转发能力</text>
+  <text x="1145" y="286" class="box-text">避免一跳局部最优</text>
+
+  <rect x="400" y="505" width="280" height="130" class="core"/>
+  <text x="540" y="548" text-anchor="middle" class="box-title">边感知 TS-GNN</text>
+  <text x="425" y="582" class="box-text">节点特征编码</text>
+  <text x="425" y="614" class="box-text">边特征编码与消息传递</text>
+
+  <rect x="760" y="505" width="280" height="130" class="core"/>
+  <text x="900" y="548" text-anchor="middle" class="box-title">Double DQN 决策</text>
+  <text x="785" y="582" class="box-text">策略网络计算 Q 值</text>
+  <text x="785" y="614" class="box-text">目标网络稳定训练</text>
+
+  <rect x="1120" y="505" width="280" height="130" class="box"/>
+  <text x="1260" y="548" text-anchor="middle" class="box-title">下一跳与路径更新</text>
+  <text x="1145" y="582" class="box-text">选择 Q 值最大候选邻居</text>
+  <text x="1145" y="614" class="box-text">更新路径与累计时延</text>
+
+  <!-- Reward box -->
+  <rect x="455" y="720" width="650" height="115" class="box2"/>
+  <text x="780" y="758" text-anchor="middle" class="box-title">多目标奖励函数反馈</text>
+  <text x="485" y="795" class="small-text">时延裕度奖励  ·  距离推进奖励  ·  链路质量与稳定性奖励  ·  两跳前瞻奖励</text>
+  <text x="555" y="825" class="small-text">时延与拥塞惩罚  ·  防环路机制  ·  终端到达奖励</text>
+
+  <!-- Terminal box -->
+  <rect x="1240" y="720" width="250" height="115" class="box2"/>
+  <text x="1365" y="765" text-anchor="middle" class="box-title">终止判断</text>
+  <text x="1270" y="800" class="box-text">到达目的节点</text>
+  <text x="1270" y="830" class="box-text">超时 / 无邻居 / 超跳数</text>
+
+  <!-- Arrows -->
+  <path d="M320 240 L390 240" class="arrow"/>
+  <path d="M680 240 L750 240" class="arrow"/>
+  <path d="M1040 240 L1110 240" class="arrow"/>
+  <path d="M1260 300 C1260 395 540 395 540 492" class="arrow"/>
+  <path d="M320 565 L390 565" class="arrow"/>
+  <path d="M680 570 L750 570" class="arrow"/>
+  <path d="M1040 570 L1110 570" class="arrow"/>
+  <path d="M1400 570 C1480 570 1480 775 1500 775" class="arrow"/>
+  <path d="M1260 635 C1260 690 1030 700 1020 720" class="arrow2"/>
+  <path d="M780 720 C780 690 820 665 900 640" class="arrow2"/>
+  <path d="M1240 775 C1080 865 380 865 210 630" class="arrow2"/>
+
+  <!-- Step labels -->
+  <circle cx="360" cy="240" r="18" fill="#1f4e79"/>
+  <text x="360" y="247" text-anchor="middle" class="tag-text">1</text>
+  <circle cx="720" cy="240" r="18" fill="#1f4e79"/>
+  <text x="720" y="247" text-anchor="middle" class="tag-text">2</text>
+  <circle cx="1080" cy="240" r="18" fill="#1f4e79"/>
+  <text x="1080" y="247" text-anchor="middle" class="tag-text">3</text>
+  <circle cx="720" cy="570" r="18" fill="#1f4e79"/>
+  <text x="720" y="577" text-anchor="middle" class="tag-text">4</text>
+  <circle cx="1080" cy="570" r="18" fill="#1f4e79"/>
+  <text x="1080" y="577" text-anchor="middle" class="tag-text">5</text>
+
+  <text x="805" y="875" text-anchor="middle" class="small-text">注：虚线表示奖励反馈与未终止情况下的逐跳循环，实线表示单步路由决策主流程。</text>
+</svg>

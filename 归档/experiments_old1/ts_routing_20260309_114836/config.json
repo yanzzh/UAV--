@@ -1,0 +1,35 @@
+{
+    "env_config": {
+        "num_nodes": 40,
+        "area_size": 10000.0,
+        "comm_range": 2000.0,
+        "max_neighbors": 8,
+        "max_steps": 30,
+        "node_speed_range": [
+            10,
+            30
+        ],
+        "service_class": "REAL_TIME",
+        "deadline": 350.0
+    },
+    "agent_config": {
+        "gamma": 0.99,
+        "lr": 2e-05,
+        "batch_size": 512,
+        "memory_size": 200000,
+        "target_update": null,
+        "tau": 0.0005,
+        "eps_start": 1.0,
+        "eps_end": 0.01,
+        "eps_decay": 5000,
+        "hidden_dim": 1024,
+        "use_per": true,
+        "use_dueling": true
+    },
+    "training": {
+        "num_episodes": 5000,
+        "eval_interval": 50,
+        "save_interval": 100,
+        "log_interval": 10
+    }
+}

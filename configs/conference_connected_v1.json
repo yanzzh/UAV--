@@ -1,0 +1,19 @@
+{
+  "simulation_revision": "research_v4",
+  "scenario_protocol": "connected_density_v1",
+  "strict_deadline": true,
+  "sample_link_loss": true,
+  "align_link_observation": true,
+  "reward_mode": "deadline",
+  "require_connected_topology": true,
+  "max_topology_init_attempts": 100,
+  "enable_connected_topology_fallback": false,
+  "queue_reference_ms": 10.0,
+  "num_nodes": 60,
+  "area_size": 10000.0,
+  "comm_range": 2000.0,
+  "max_neighbors": 8,
+  "graph_max_nodes": 25,
+  "max_steps": 30,
+  "deadline": 350.0
+}

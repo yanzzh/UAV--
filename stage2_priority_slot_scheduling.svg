@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="900" viewBox="0 0 1500 900" overflow="visible">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", SimHei, Arial, sans-serif; font-size: 38px; font-weight: 700; fill: #073763; }
+      .sub { font-family: "Microsoft YaHei", SimHei, Arial, sans-serif; font-size: 22px; fill: #334155; }
+      .head { font-family: "Microsoft YaHei", SimHei, Arial, sans-serif; font-size: 25px; font-weight: 700; fill: #ffffff; }
+      .label { font-family: "Microsoft YaHei", SimHei, Arial, sans-serif; font-size: 24px; font-weight: 650; fill: #0f172a; }
+      .small { font-family: "Microsoft YaHei", SimHei, Arial, sans-serif; font-size: 20px; fill: #0f172a; }
+      .tiny { font-family: "Microsoft YaHei", SimHei, Arial, sans-serif; font-size: 18px; fill: #334155; }
+      .box { fill: #ffffff; stroke: #1f4e79; stroke-width: 3; rx: 12; }
+      .blueHead { fill: #2f5597; stroke: #2f5597; stroke-width: 2; rx: 10; }
+      .control { fill: #f8d7da; stroke: #c00000; stroke-width: 3; rx: 8; }
+      .telemetry { fill: #dbeafe; stroke: #2563eb; stroke-width: 3; rx: 8; }
+      .video { fill: #dcfce7; stroke: #16a34a; stroke-width: 3; rx: 8; }
+      .backup { fill: #fff2cc; stroke: #d97706; stroke-width: 3; rx: 8; }
+      .idle { fill: #f1f5f9; stroke: #64748b; stroke-width: 2.5; rx: 8; }
+      .slot { stroke: #111827; stroke-width: 2.5; rx: 6; }
+      .line { stroke: #1f4e79; stroke-width: 3; fill: none; }
+      .dash { stroke: #64748b; stroke-width: 2.5; stroke-dasharray: 8 7; fill: none; }
+      .arrowhead { fill: #1f4e79; stroke: none; }
+      .red { fill: #c00000; font-weight: 700; }
+      .orange { fill: #d97706; font-weight: 700; }
+      .blue { fill: #2563eb; font-weight: 700; }
+      .green { fill: #16a34a; font-weight: 700; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1500" height="900" fill="#ffffff"/>
+  <text x="90" y="75" class="title">基于优先级的多业务流时隙调度机制</text>
+  <text x="92" y="112" class="sub">根据业务优先级、剩余 deadline 与 FRER 触发状态进行排序，优先保障关键业务的时隙资源</text>
+  <line x1="80" y1="135" x2="1420" y2="135" stroke="#d9e2f3" stroke-width="4"/>
+
+  <!-- Input flows -->
+  <rect x="70" y="185" width="290" height="360" class="box"/>
+  <rect x="95" y="160" width="240" height="58" class="blueHead"/>
+  <text x="150" y="198" class="head">多业务流输入</text>
+
+  <rect x="105" y="255" width="220" height="72" class="control"/>
+  <text x="138" y="285" class="label">控制业务</text>
+  <text x="135" y="315" class="tiny">高优先级 / 短 deadline</text>
+
+  <rect x="105" y="365" width="220" height="72" class="telemetry"/>
+  <text x="138" y="395" class="label">遥测业务</text>
+  <text x="135" y="425" class="tiny">周期上报 / 时延敏感</text>
+
+  <rect x="105" y="475" width="220" height="72" class="video"/>
+  <text x="138" y="505" class="label">视频业务</text>
+  <text x="135" y="535" class="tiny">大带宽 / 可延后</text>
+
+  <!-- Scheduler core -->
+  <rect x="465" y="185" width="500" height="360" class="box"/>
+  <rect x="590" y="160" width="250" height="58" class="blueHead"/>
+  <text x="625" y="198" class="head">优先级时隙调度器</text>
+
+  <rect x="535" y="250" width="360" height="58" fill="#f8fafc" stroke="#1f4e79" stroke-width="2.5" rx="10"/>
+  <text x="580" y="287" class="small">1. 计算调度权重</text>
+  <text x="760" y="287" class="tiny">Priority + Deadline</text>
+
+  <rect x="535" y="340" width="360" height="58" fill="#f8fafc" stroke="#1f4e79" stroke-width="2.5" rx="10"/>
+  <text x="580" y="377" class="small">2. 形成排序队列</text>
+  <text x="760" y="377" class="tiny">控制 &gt; 遥测 &gt; 视频</text>
+
+  <rect x="535" y="430" width="360" height="58" fill="#f8fafc" stroke="#1f4e79" stroke-width="2.5" rx="10"/>
+  <text x="580" y="467" class="small">3. 判断 FRER 标志</text>
+  <text x="770" y="467" class="tiny">风险触发 / 普通传输</text>
+
+  <!-- arrows into scheduler -->
+  <path d="M360 365 C395 365 425 365 465 365" class="line"/>
+  <polygon points="467,365 453,357 453,373" class="arrowhead"/>
+
+  <!-- output allocation -->
+  <rect x="1070" y="185" width="360" height="360" class="box"/>
+  <rect x="1130" y="160" width="240" height="58" class="blueHead"/>
+  <text x="1177" y="198" class="head">时隙分配输出</text>
+
+  <rect x="1105" y="260" width="290" height="66" class="control"/>
+  <text x="1140" y="300" class="small">控制业务优先分配靠前时隙</text>
+
+  <rect x="1105" y="360" width="290" height="66" class="backup"/>
+  <text x="1140" y="400" class="small">FRER 业务分配主备路径时隙</text>
+
+  <rect x="1105" y="460" width="290" height="66" class="video"/>
+  <text x="1140" y="500" class="small">普通业务利用剩余资源传输</text>
+
+  <path d="M965 365 C1000 365 1030 365 1070 365" class="line"/>
+  <polygon points="1072,365 1058,357 1058,373" class="arrowhead"/>
+
+  <!-- scheduling frame -->
+  <rect x="88" y="650" width="1320" height="160" class="box"/>
+  <text x="125" y="700" class="label">调度周期输出</text>
+
+  <rect x="330" y="685" width="125" height="70" class="slot control"/>
+  <rect x="455" y="685" width="125" height="70" class="slot backup"/>
+  <rect x="580" y="685" width="125" height="70" class="slot telemetry"/>
+  <rect x="705" y="685" width="125" height="70" class="slot telemetry"/>
+  <rect x="830" y="685" width="125" height="70" class="slot video"/>
+  <rect x="955" y="685" width="125" height="70" class="slot video"/>
+  <rect x="1080" y="685" width="125" height="70" class="slot idle"/>
+  <rect x="1205" y="685" width="125" height="70" class="slot idle"/>
+
+  <text x="356" y="715" class="tiny">Slot 1</text>
+  <text x="350" y="742" class="small">控制主</text>
+  <text x="481" y="715" class="tiny">Slot 2</text>
+  <text x="475" y="742" class="small">控制备</text>
+  <text x="606" y="715" class="tiny">Slot 3</text>
+  <text x="610" y="742" class="small">遥测</text>
+  <text x="731" y="715" class="tiny">Slot 4</text>
+  <text x="735" y="742" class="small">遥测</text>
+  <text x="856" y="715" class="tiny">Slot 5</text>
+  <text x="865" y="742" class="small">视频</text>
+  <text x="981" y="715" class="tiny">Slot 6</text>
+  <text x="990" y="742" class="small">视频</text>
+  <text x="1106" y="715" class="tiny">Slot 7</text>
+  <text x="1115" y="742" class="small">普通</text>
+  <text x="1231" y="715" class="tiny">Slot 8</text>
+  <text x="1245" y="742" class="small">空闲</text>
+
+  <!-- explanatory notes -->
+  <text x="125" y="770" class="tiny">调度约束：同一链路同一时隙不可被多个业务同时占用；FRER 业务需同时考虑主副本和备用副本的链路时隙。</text>
+
+  <!-- vertical arrow from scheduler to frame -->
+  <path d="M715 545 C715 585 715 615 715 650" class="line"/>
+  <polygon points="715,652 707,638 723,638" class="arrowhead"/>
+
+  <!-- legend -->
+  <rect x="875" y="90" width="535" height="48" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="8"/>
+  <rect x="895" y="104" width="28" height="20" class="control"/>
+  <text x="930" y="122" class="tiny">控制</text>
+  <rect x="985" y="104" width="28" height="20" class="telemetry"/>
+  <text x="1020" y="122" class="tiny">遥测</text>
+  <rect x="1075" y="104" width="28" height="20" class="video"/>
+  <text x="1110" y="122" class="tiny">视频</text>
+  <rect x="1165" y="104" width="28" height="20" class="backup"/>
+  <text x="1200" y="122" class="tiny">FRER 备用副本</text>
+  <rect x="1330" y="104" width="28" height="20" class="idle"/>
+  <text x="1365" y="122" class="tiny">普通/空闲</text>
+</svg>
