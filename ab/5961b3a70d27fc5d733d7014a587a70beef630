@@ -1,0 +1,194 @@
+tests/test_stage1_v2_alignment.py
+  s_4c0b949d3661c5::t_82f555da75ba28 521,530-532
+  s_4c0b949d3661c5::t_bd740d81f72cd0 470-520,522-529,533-544
+run_stage1_v4_scaleup.py
+  s_4c0b949d3661c5::t_235f67fc3f618b 1-251
+stage1_routing/ts_gnn_router.py
+  s_4c0b949d3661c5::t_1f22fe66796fdd 451,453-454,458
+research/README.md
+  s_4c0b949d3661c5::t_be85ab1bf2d72f 31-32
+verify_stage1_v4_frozen.py
+  s_4c0b949d3661c5::t_e29c97cc76b12e 1-44,47,49-129,132-140
+  s_4c0b949d3661c5::t_0b4667bb62cad1 48
+  s_4c0b949d3661c5::t_a98e652b0ae21c 45-46
+  s_4c0b949d3661c5::t_c007d92a302366 130-131
+research/23_STAGE1_V3_V4_RESULTS.md
+  s_4c0b949d3661c5::t_b7ec517ce53686 1-103,144-156
+  s_4c0b949d3661c5::t_28bef78a3faf12 104-143
+  s_4c0b949d3661c5::t_06c15b1e2cf5c3 157-158
+stage1_routing/concurrent_trainer.py
+  s_4c0b949d3661c5::t_5a346360a43a87 55-57
+  s_4c0b949d3661c5::t_7cd7c6df09566a 63-64
+  s_4c0b949d3661c5::t_45e0c41e288c3f 45
+  s_4c0b949d3661c5::t_4834469d0178f5 111-113,115-116
+analyze_dual.py
+  s_52298d0a3b6930::t_cecc1242532219 1-59
+audit_dual_learning.py
+  s_52298d0a3b6930::t_da13f6f2e2d937 1-65
+audit_rank.py
+  s_52298d0a3b6930::t_a9f17cea62e8bb 1-82
+build_v10.py
+  s_52298d0a3b6930::t_a5fe1bd536d98e 1-61
+build_v11.py
+  s_52298d0a3b6930::t_90fd3ed5538bbc 1-46
+build_v12.py
+  s_52298d0a3b6930::t_53c0375446fa42 1-61
+build_v13.py
+  s_52298d0a3b6930::t_fd0c48387f8c86 1-71
+build_v14.py
+  s_52298d0a3b6930::t_85a5040f61b2c2 1-66
+build_v7.py
+  s_52298d0a3b6930::t_22446b60011d65 1-40
+build_v8.py
+  s_52298d0a3b6930::t_6ac1c080f038fd 1-51
+build_v9.py
+  s_52298d0a3b6930::t_e751371ec3fff6 1-61
+collect_dual.py
+  s_52298d0a3b6930::t_34e921e468b054 1-26
+collect_rank.py
+  s_52298d0a3b6930::t_10909c399f1c07 1-26
+compare_dual_learning.py
+  s_52298d0a3b6930::t_75d815988fbb99 1-47
+dual_failures.py
+  s_52298d0a3b6930::t_0871eaf8aa98de 1-48
+loop_queue.py
+  s_52298d0a3b6930::t_af660487e2ffc8 1-12
+loop_report.py
+  s_52298d0a3b6930::t_ec87304a359049 1-30
+paired_preview.py
+  s_52298d0a3b6930::t_c063d5e69f2464 1-28
+rank_stats.py
+  s_52298d0a3b6930::t_bd1d1bb302fe06 1-47
+research/24_DUAL_PLAN.md
+  s_52298d0a3b6930::t_378dd4e279450a 1-25
+research/25_DUAL_DDQN.md
+  s_52298d0a3b6930::t_10f5ea927f697b 1-45
+research/26_RANK_FIFO.md
+  s_52298d0a3b6930::t_31b52cf8a5d2e3 1-45
+rolling_dual.py
+  s_52298d0a3b6930::t_599b95af4400e0 1-49
+run_dual.py
+  s_52298d0a3b6930::t_9a8e12bba1a003 1-126
+stage1_routing/concurrent_simulator.py
+  s_52298d0a3b6930::t_e96dc6d985eaf6 27-29,42-45,53-54,64-67,94,131-174,177-206,310-313,324,353-356,376-377,441,444-450
+stage1_routing/dual_ddqn.py
+  s_52298d0a3b6930::t_3d4f55fe618b4b 1-24
+stage1_routing/dual_learning.py
+  s_52298d0a3b6930::t_072b27d0b58f4d 1-165
+stage1_routing/dual_observation.py
+  s_52298d0a3b6930::t_4c0acf5ac830ea 1-71
+stage1_routing/dual_policy.py
+  s_52298d0a3b6930::t_639bc598ef1bb0 1-46
+stage1_routing/dual_teacher.py
+  s_52298d0a3b6930::t_7025bca7d52045 1-56
+stage2_frer/frer_manager.py
+  s_52298d0a3b6930::t_f991b6e9210607 16
+stage2_frer/frer_packet_simulator.py
+  s_52298d0a3b6930::t_911a91849d684c 18
+stage2_frer/scheduler.py
+  s_52298d0a3b6930::t_ad71261f07d27f 15
+test_v10_protocol.py
+  s_52298d0a3b6930::t_1adfeeb37b5821 1-25
+test_v13_fit.py
+  s_52298d0a3b6930::t_199de3d3f823ba 1-48
+test_v8_protocol.py
+  s_52298d0a3b6930::t_6dcd56af2b22a2 1-13
+test_v9_protocol.py
+  s_52298d0a3b6930::t_85770309847c99 1-38
+tests/test_dual.py
+  s_52298d0a3b6930::t_60970ca3b4d692 1-58
+tests/test_dual_learning.py
+  s_52298d0a3b6930::t_f2424adef6c55d 1-39
+tests/test_rank_dual.py
+  s_52298d0a3b6930::t_0f54b91281604c 1-56
+tests/test_v6.py
+  s_52298d0a3b6930::t_638d529459c37d 1-23
+train_ablate14.py
+  s_52298d0a3b6930::t_7ee7e798883548 1-110
+train_dual.py
+  s_52298d0a3b6930::t_22a3cca9f5a0fe 1-84
+train_rank.py
+  s_52298d0a3b6930::t_7919ef746d1850 1-85
+v10.py
+  s_52298d0a3b6930::t_5c58988327d9ed 1-51
+v10_priority.py
+  s_52298d0a3b6930::t_f0ce006a9818ff 1-43
+v10_report.py
+  s_52298d0a3b6930::t_541f1893ebc4ce 1-79
+v10_validate.py
+  s_52298d0a3b6930::t_5b093a5be59b53 1-55
+v11.py
+  s_52298d0a3b6930::t_30f96e247b2117 1-51
+v12.py
+  s_52298d0a3b6930::t_f045887f45006c 1-51
+v12_report.py
+  s_52298d0a3b6930::t_92422de78dc713 1-79
+v13.py
+  s_52298d0a3b6930::t_aeb043afdc1682 1-49
+v13_report.py
+  s_52298d0a3b6930::t_360f84feac61ac 1-79
+v14.py
+  s_52298d0a3b6930::t_5adc442310cf5a 1-59
+v14_report.py
+  s_52298d0a3b6930::t_b380ff70054c15 1-100
+v6.py
+  s_52298d0a3b6930::t_04da8fd83bd034 1-31
+v6_finish.py
+  s_52298d0a3b6930::t_83e4c2dea4ae54 1-29
+v6_matrix.py
+  s_52298d0a3b6930::t_b1d7adf740bcdd 1-35
+v6_report.py
+  s_52298d0a3b6930::t_d009cf81c982cb 1-36
+v6_stats.py
+  s_52298d0a3b6930::t_9e84800468a4b3 1-56
+v7.py
+  s_52298d0a3b6930::t_8bdff360d911c1 1-33
+v7_diagnosis.py
+  s_52298d0a3b6930::t_7e53bba29c5382 1-19
+v7_load.py
+  s_52298d0a3b6930::t_9ca2e1ca8c1c75 1-26
+v7_report.py
+  s_52298d0a3b6930::t_14a002f591e357 1-60
+v7_validate.py
+  s_52298d0a3b6930::t_e44310dcbe3455 1-29
+v8.py
+  s_52298d0a3b6930::t_9f5c11723b7132 1-34
+v8_diagnosis.py
+  s_52298d0a3b6930::t_658c8c47f1fbf8 1-19
+v8_report.py
+  s_52298d0a3b6930::t_2fd98c469181a0 1-61
+v8_validate.py
+  s_52298d0a3b6930::t_b86c205678b50d 1-40
+v9.py
+  s_52298d0a3b6930::t_1a0dd18a306298 1-50
+v9_controls.py
+  s_52298d0a3b6930::t_ba5bfec97fb08e 1-22
+v9_report.py
+  s_52298d0a3b6930::t_eb5dc9f04e477f 1-51
+v9_validate.py
+  s_52298d0a3b6930::t_1396d9059283dc 1-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ab5961b3a70d27fc5d733d7014a587a70beef630",
+  "prompts": {},
+  "sessions": {
+    "s_4c0b949d3661c5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "52cfe0cf-fb83-4b64-b162-3f478feb16f2",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "even.zhang3 <even.zhang3@nio.com>"
+    },
+    "s_52298d0a3b6930": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b072-369e-7711-8a88-b8048bc252b1",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "even.zhang3 <even.zhang3@nio.com>"
+    }
+  }
+}
