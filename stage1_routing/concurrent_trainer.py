@@ -42,6 +42,7 @@ def train_concurrent_episode(
     target_update_per_step=True,
     step_reward_fn=None,
     training_mode='standard',
+    rb_time_penalty=False,
     step_counter=None,
 ):
     """Run one multi-packet concurrent episode and optimize the DDQN agent.
@@ -51,12 +52,16 @@ def train_concurrent_episode(
         - 'risk_shaped': adds -log(1-p_loss) risk cost & lowers fixed hop penalty
         - 'rb_survival': Rao-Blackwellized survival probability DDQN (Q in [0, 100]);
           analytically weights Bellman targets by p_surv = 1 - link_loss and skips
-          redundant Bernoulli link_loss failure samples.
+          redundant Bernoulli link_loss failure samples. With rb_time_penalty=True,
+          transitions whose remaining budget is already exhausted get an explicit
+          -100 target (relaxed Bellman lower bound) instead of implicit propagation.
     """
     if training_mode not in ('standard', 'risk_shaped', 'rb_survival'):
         raise ValueError(f'Unknown training_mode: {training_mode}')
     if training_mode == 'rb_survival' and not agent.config.get('rb_survival', False):
         raise ValueError("training_mode='rb_survival' requires agent.config['rb_survival']=True")
+    if rb_time_penalty and training_mode != 'rb_survival':
+        raise ValueError("rb_time_penalty requires training_mode='rb_survival'")
 
     profile = dict(env_profile, explicit_queue_events=True, enable_queue_dynamics=False)
     env = EnhancedRoutingEnv(profile)
@@ -103,9 +108,12 @@ def train_concurrent_episode(
                 agent.store_transition(obs, action, None, 0.0, discount_steps=1, survival_prob=1.0)
             elif kind == 'busy_defer_resolved':
                 # Pure survival probability: waiting consumes remaining budget reflected in next_obs.
-                agent.store_transition(obs, action, next_obs, 0.0, discount_steps=1, survival_prob=1.0)
+                # Optional rb_time_penalty marks already-doomed waits with an explicit negative target.
+                step_r = -100.0 if (rb_time_penalty and info.get('budget_exhausted', False)) else 0.0
+                agent.store_transition(obs, action, next_obs, step_r, discount_steps=1, survival_prob=1.0)
             else:
-                agent.store_transition(obs, action, next_obs, 0.0, discount_steps=1, survival_prob=surv)
+                step_r = -100.0 if (rb_time_penalty and info.get('budget_exhausted', False)) else 0.0
+                agent.store_transition(obs, action, next_obs, step_r, discount_steps=1, survival_prob=surv)
         else:
             agent.store_transition(obs, action, next_obs, reward)
         transitions_count += 1

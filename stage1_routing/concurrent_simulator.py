@@ -24,6 +24,9 @@ class ConcurrentPacketSimulator:
         self.training = bool(training)
         self.transition_callback = transition_callback
         self.step_reward_fn = step_reward_fn
+        self.scheduler = env.config.get('scheduler', 'fifo')
+        if self.scheduler not in ('fifo', 'edf', 'aging', 'paced', 'guard', 'fair', 'reserve', 'soft', 'quota', 'pressure', 'switch'):
+            raise ValueError('Unknown queue scheduler')
         self.max_link_attempts = env.config.get('max_link_attempts', 1)
         self.retry_backoff_ms = float(env.config.get('retry_backoff_ms', 1.0))
         if not isinstance(self.max_link_attempts, (int, np.integer)) or not 1 <= self.max_link_attempts <= 10 or not np.isfinite(self.retry_backoff_ms) or self.retry_backoff_ms < 0:
@@ -36,6 +39,10 @@ class ConcurrentPacketSimulator:
 
     def run(self, packets):
         env = self.env
+        # Common random numbers indexed by packet and attempt. Routing a
+        # different packet first cannot change the loss draw of this one.
+        channel = env.config.get('channel_seed')
+        draws = {} if channel is not None else None
         packets = copy.deepcopy(list(packets))
         if len({p.packet_id for p in packets}) != len(packets):
             raise ValueError('Packet IDs must be unique')
@@ -43,6 +50,8 @@ class ConcurrentPacketSimulator:
                p.deadline_ms <= 0 or p.creation_time_ms < env.simulation_time_ms or
                not 0 <= p.source < env.num_nodes or not 0 <= p.destination < env.num_nodes for p in packets):
             raise ValueError('Invalid deadline, arrival time or endpoint')
+        if draws is not None:
+            draws = {p.packet_id:np.random.default_rng([channel,i]) for i,p in enumerate(packets)}
         if not packets:
             return dict(packets=[], services=[], final_time_ms=env.simulation_time_ms)
         # The environment supplies mobility/link samples; this engine owns all
@@ -52,6 +61,10 @@ class ConcurrentPacketSimulator:
         pinned_source, pinned_destination = env.source, env.destination
         policy = self.policy_factory(env)
         queues = [deque() for _ in range(env.num_nodes)]
+        arrivals, rejected = {}, {}
+        self.modes = {}
+        delay_avg = np.zeros(env.num_nodes)
+        last_service = np.full(env.num_nodes,-np.inf)
         busy = {}
         busy_until = {}
         counter = itertools.count()
@@ -78,7 +91,7 @@ class ConcurrentPacketSimulator:
             heapq.heappush(events, (float(time), priority, next(counter), kind, pid, payload))
 
         def finish(s, reason, now):
-            if s['status'] in ('success', 'timeout', 'link_loss', 'correlated_fault', 'max_hops'):
+            if s['status'] in ('success', 'timeout', 'link_loss', 'correlated_fault', 'max_hops', 'guard_drop'):
                 return
             if s['status'] == 'queued':
                 s['waiting_ms'] += now - s['queue_enter']
@@ -115,8 +128,82 @@ class ConcurrentPacketSimulator:
                     if s['status'] == 'queued':
                         s['wait_cause'] = 'fifo_predecessor'
             for node, queue in enumerate(queues):
+                discipline = self.scheduler
+                if discipline == 'switch':
+                    if not queue:
+                        continue
+                    # Only local measurements. Forget old congestion after idle gaps.
+                    if now-last_service[node]>100:
+                        delay_avg[node]=0.
+                    ages=[now-states[i]['queue_enter'] for i in queue if states[i]['status']=='queued']
+                    discipline=choose_mode(ages,delay_avg[node])
+                    if discipline=='fifo' and len(queue)>1:
+                        ordered=sorted(queue,key=lambda i:states[i]['queue_enter'])
+                        queue.clear()
+                        queue.extend(ordered)
+                if discipline == 'pressure':
+                    # Local trigger: backlog is real and a packet has waited at least
+                    # 12 ms here. Do not change ordering when service is keeping up.
+                    waiting = [states[i]['queue_enter'] for i in queue if states[i]['status']=='queued']
+                    discipline = 'quota' if len(waiting)>=2 and now-min(waiting)>=12. else 'fifo'
+                if discipline in ('edf', 'aging', 'reserve', 'soft', 'quota') and len(queue) > 1:
+                    # Stable local ordering only. No preemption of active services.
+                    def order(pid):
+                        state = states[pid]
+                        pkt = state['packet']
+                        if discipline == 'edf':
+                            return pkt.creation_time_ms + pkt.deadline_ms
+                        if discipline in ('soft','quota'):
+                            slack = pkt.creation_time_ms + pkt.deadline_ms - now
+                            slack -= np.linalg.norm(env.node_positions[node]-env.node_positions[pkt.destination])/150.
+                            # Defer unlikely completions briefly. Age still wins over new traffic.
+                            penalty = 15. if slack < -5. else 0.
+                            urgency = 9. if pkt.priority and -5. <= slack < 60. else 0.
+                            return state['queue_enter'] + penalty - urgency
+                        if discipline == 'reserve':
+                            # Cap the preference for critical packets; ordinary traffic
+                            # waiting 12 ms at this node has priority over new arrivals.
+                            age = now - state['queue_enter']
+                            if pkt.priority == 0 and age >= 12.:
+                                return state['queue_enter'] - 20.
+                            return state['queue_enter'] - 8.*int(pkt.priority > 0)
+                        # Ordinary traffic overtakes later critical arrivals after 15 ms.
+                        return state['queue_enter'] - 15.0 * int(pkt.priority > 0)
+                    ordered = sorted(queue, key=order)
+                    queue.clear()
+                    queue.extend(ordered)
                 while queue and states[queue[0]]['status'] != 'queued':
                     queue.popleft()
+                if discipline in ('guard','fair','reserve','quota'):
+                    # A local forecast, not a physical impossibility bound.
+                    # Count rejected packets as failures with their actual spent cost.
+                    while queue:
+                        head = states[queue[0]]
+                        if head['status'] != 'queued':
+                            queue.popleft()
+                            continue
+                        packet = head['packet']
+                        distance = np.linalg.norm(env.node_positions[node] - env.node_positions[packet.destination])
+                        remaining = packet.creation_time_ms + packet.deadline_ms - now
+                        rate = 160.
+                        if discipline != 'guard':
+                            # Spend less on implausible continuations under contention.
+                            # Keep a larger margin for ordinary packets and the final hop.
+                            rate = 135. if packet.priority else 175.
+                            if distance <= env.comm_range or len(queue) == 1:
+                                rate = max(rate,185.)
+                        if remaining <= 0 or distance <= rate * remaining:
+                            break
+                        if discipline == 'quota':
+                            fid = packet.flow_id
+                            # Shared per-flow token accounting, no future arrivals counted.
+                            if (10*(rejected.get(fid,0)+1)>arrivals.get(fid,0)
+                                    or distance <= env.comm_range or distance < 200.*remaining
+                                    or not any(states[p]['status']=='queued' for p in list(queue)[1:])):
+                                break
+                            rejected[fid] = rejected.get(fid,0)+1
+                        queue.popleft()
+                        finish(head, 'guard_drop', now)
                 while queue and states[queue[0]]['hops'] >= env.max_steps:
                     finish(states[queue.popleft()], 'max_hops', now)
                     while queue and states[queue[0]]['status'] != 'queued':
@@ -220,6 +307,10 @@ class ConcurrentPacketSimulator:
                     s['route_decision'] = copy.deepcopy(getattr(policy, 'last_decision', None))
                 queue.popleft()
                 s['waiting_ms'] += now - s['queue_enter']
+                if self.scheduler=='switch':
+                    delay_avg[node]=.75*delay_avg[node]+.25*(now-s['queue_enter'])
+                    last_service[node]=now
+                    self.modes[discipline]=self.modes.get(discipline,0)+1
                 s['status'] = 'inflight'
                 s['attempts'] += 1
                 if s['hop_attempts'] > 0:
@@ -230,7 +321,7 @@ class ConcurrentPacketSimulator:
                     raise ValueError('Nonpositive or nonfinite service duration')
                 deadline = p.creation_time_ms + p.deadline_ms
                 end = min(now + duration, deadline)
-                loss = bool(env.config['sample_link_loss'] and np.random.random() < quality.packet_loss)
+                loss = bool(env.config['sample_link_loss'] and (np.random.random() if draws is None else draws[p.packet_id].random()) < quality.packet_loss)
                 row = dict(packet_id=p.packet_id, sender=node, receiver=target, start_ms=now,
                            end_ms=end, intended_duration_ms=duration, result=None,
                            link_attempt_index=s['hop_attempts'],
@@ -259,7 +350,10 @@ class ConcurrentPacketSimulator:
                 push(wake_at, 3, 'wake')
 
         for p in packets:
-            push(p.creation_time_ms, 1, 'arrival', p.packet_id)
+            # Keep creation and expiry fixed. Holding time counts as source waiting.
+            hold = 15.0 if self.scheduler == 'paced' and p.priority == 0 else 0.0
+            push(min(p.creation_time_ms+hold, p.creation_time_ms+p.deadline_ms),
+                 1, 'arrival', p.packet_id)
             push(p.creation_time_ms + p.deadline_ms, 2, 'expiry', p.packet_id)
 
         previous_event_time = env.simulation_time_ms
@@ -279,6 +373,8 @@ class ConcurrentPacketSimulator:
             else:
                 s = states[pid]
                 if kind == 'arrival':
+                    fid = s['packet'].flow_id
+                    arrivals[fid] = arrivals.get(fid,0)+1
                     s['status'] = 'queued'
                     queues[s['node']].append(pid)
                 elif kind == 'expiry':
@@ -342,6 +438,13 @@ class ConcurrentPacketSimulator:
             if self.collect_diagnostics:
                 records[-1]['wait_breakdown_ms'] = s['wait_breakdown']
         return dict(packets=records, services=services, final_time_ms=env.simulation_time_ms,
-                    model='orthogonal_links_half_duplex_nodes_fifo_v2',
+                    model=f'orthogonal_links_half_duplex_nodes_{self.scheduler}_v2',
                     max_link_attempts=self.max_link_attempts, retry_backoff_ms=self.retry_backoff_ms,
                     limitations=['no hidden terminal/interference model', 'abstract fixed-backoff bounded link retries', 'no background proxy queues'])
+
+def choose_mode(ages,avg):
+    if len(ages)<2:
+        return 'fifo'
+    if len(ages)>=3 or avg>=7 or max(ages)>=15:
+        return 'quota'
+    return 'soft' if avg>=2 or max(ages)>=4 else 'fifo'

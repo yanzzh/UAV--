@@ -13,6 +13,7 @@ FRER = Frame Replication and Elimination for Reliability，即“帧复制与消
 这里的 FRERManager 更像基础工具箱，静态 FRER 和部分评估代码会调用它。
 """
 
+from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 

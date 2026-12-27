@@ -28,6 +28,8 @@
 19. [第一部分首轮优化结果](19_ROUTING_OPTIMIZATION_RESULTS.md)
 20. [冻结模型的负载验证](20_ROUTING_LOAD_RESULTS.md)
 21. [落后基线的失败原因诊断](21_FAILURE_ANALYSIS.md)
+22. [v2对齐验证：可行性门控与本地忙观测](22_STAGE1_V2_ALIGNMENT_RESULTS.md)
+23. [v3消融与v4加压：生存概率DDQN、时限罚项与新场景复验](23_STAGE1_V3_V4_RESULTS.md)
 
 这些文件为当前工作入口。根目录的历史设计、time_queue_v2结果保留，不能混写成新版本结果。
 工作在本聊天工具执行期间推进；没有创建后台自动研究任务。

@@ -15,6 +15,7 @@
 PacketCopyEvent / FRERSimulationResult 这些数据结构来统一输出结果。
 """
 
+from __future__ import annotations
 from dataclasses import dataclass, field
 from random import Random
 from typing import Dict, List, Optional, Sequence, Tuple

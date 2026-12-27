@@ -448,12 +448,14 @@ class TSGNNRouterAgent:
         # 标准模式: r + gamma^k * Q_target(s', argmax Q_policy(s'))
         # RB 生存概率模式: p_surv * (r + gamma^k * clamp(Q_target, 0, 100))，
         # 直接解析期望链路随机丢包，Q(s,a) 对应端到端按时送达概率估计（0~100）。
+        # rb_time_penalty 模式下目标下界放宽到 -100，允许"必超时等待"显式负目标。
         if self.config.get('rb_survival', False):
-            next_state_values = torch.clamp(next_state_values, min=0.0, max=100.0)
+            target_lo = -100.0 if self.config.get('rb_time_penalty', False) else 0.0
+            next_state_values = torch.clamp(next_state_values, min=target_lo, max=100.0)
             expected_q_values = survival_probs * (
                 reward_batch + (self.config['gamma'] ** discount_steps) * next_state_values
             )
-            expected_q_values = torch.clamp(expected_q_values, min=0.0, max=100.0)
+            expected_q_values = torch.clamp(expected_q_values, min=target_lo, max=100.0)
         else:
             expected_q_values = reward_batch + self.config['gamma'] ** discount_steps * next_state_values
             expected_q_values = torch.clamp(expected_q_values, min=-200.0, max=200.0)

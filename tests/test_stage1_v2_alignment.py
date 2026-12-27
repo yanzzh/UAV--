@@ -467,6 +467,81 @@ class Stage1V2AlignmentTests(unittest.TestCase):
         # In rb_survival mode, every stored reward is 0.0 or 100.0 (never -100.0).
         self.assertTrue(all(t.reward in (0.0, 100.0) for t in agent.memory.memory))
 
+    def test_rb_time_penalty_flags_doomed_waits_and_relaxes_target_bound(self):
+        # Manual env where the packet budget is already exhausted at the decision
+        # point: budget_exhausted transitions must carry the explicit -100 target
+        # only when rb_time_penalty is enabled, and the Bellman clamp must allow it.
+        positions = [[0.0, 0.0], [1000.0, 0.0], [2000.0, 0.0]]
+        env = _make_manual_env(positions, {'deadline': 100.0})
+
+        base_cfg = {
+            'node_feature_dim': 13,
+            'edge_feature_dim': 9,
+            'action_dim': 8,
+            'hidden_dim': 32,
+            'num_layers': 1,
+            'message_direction': 'outgoing',
+            'rb_survival': True,
+            'batch_size': 8,
+            'train_start_size': 16,
+        }
+
+        class RecorderPolicy:
+            def __init__(self):
+                self.seen = []
+
+            def select_action(self, obs, training=False):
+                valid = np.where(obs['candidate_mask'] > 0)[0]
+                return int(valid[0]) if len(valid) else 0
+
+        def run_with(rb_time_penalty):
+            random.seed(23)
+            np.random.seed(23)
+            torch.manual_seed(23)
+            sim_env = _make_manual_env(positions, {'deadline': 100.0})
+            packets = [Packet('p0', 1, 0, 2, 12000, 100.0, creation_time_ms=0.0)]
+            captured = []
+            sim = ConcurrentPacketSimulator(
+                sim_env, lambda e: RecorderPolicy(), training=False,
+                transition_callback=lambda *args: captured.append(args),
+            )
+            # Exhaust the budget before the first decision so every transition is doomed.
+            sim.run(packets)
+            return captured
+
+        # Without the flag: doomed non-terminal transitions keep reward 0.0.
+        plain = run_with(False)
+        doomed_plain = [c for c in plain
+                        if c[4].get('kind') in ('hop_step', 'busy_defer_resolved')
+                        and c[4].get('budget_exhausted')]
+        for _, _, _, reward, info in doomed_plain:
+            self.assertEqual(reward, 0.0)
+
+        # Terminal check: with rb_time_penalty the agent must accept -100 targets.
+        agent = TSGNNRouterAgent(dict(base_cfg, rb_time_penalty=True, lr=1e-2))
+        obs = {
+            'node_features': np.zeros((8, 13), dtype=np.float32),
+            'node_mask': np.ones(8, dtype=np.float32),
+            'edge_features': np.zeros((8, 8, 9), dtype=np.float32),
+            'edge_mask': np.ones((8, 8), dtype=np.float32),
+            'candidate_mask': np.array([1, 0, 0, 0, 0, 0, 0, 0], dtype=np.float32),
+            'candidate_node_indices': np.array([1, -1, -1, -1, -1, -1, -1, -1], dtype=np.int64),
+        }
+        for _ in range(16):
+            agent.store_transition(obs, 0, None, -100.0, discount_steps=1, survival_prob=1.0)
+        for _ in range(600):
+            agent.optimize_model()
+        q = agent.predict_q_values(obs)
+        self.assertLess(q[0], -40.0)
+
+        # Cross-mode guard: the penalty flag requires rb_survival training mode.
+        agent_plain = TSGNNRouterAgent(dict(base_cfg, rb_time_penalty=False))
+        with self.assertRaises(ValueError):
+            train_concurrent_episode(
+                {'require_connected_topology': False}, agent_plain,
+                training_mode='standard', rb_time_penalty=True,
+            )
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -12,6 +12,7 @@
 “时隙等待/资源占用”关联起来，便于论文指标统计。
 """
 
+from __future__ import annotations
 from dataclasses import dataclass
 from math import ceil
 from typing import Dict, Iterable, List, Optional, Sequence, Tuple
